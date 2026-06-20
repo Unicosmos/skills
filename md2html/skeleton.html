@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1.0">
+  <title><!-- PAGE_TITLE --></title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600&display=swap" rel="stylesheet">
+  <!-- Template Guide: Fixed Areas(#page-header, .eyebrow, .summary-metrics, .toc-nav, #contentMain, #page-footer) -->
+  <!-- Components: .prompt-box(.tip/.warn), .reveal -->
+  <!-- Extensions: #component-styles for additional CSS, #page-data for JSON injection -->
+  <!-- Charts: buildChart(key,domId,buildOption,lazy) with themeColors() -->
+  <!-- Theme: html[data-theme="dark"], toggleTheme() rebuilds charts -->
+  <style>
+    :root { --ivory: #FAF9F5; --paper: #fff; --slate: #141413; --g700: #3D3D3A; --g500: #87867F; --g300: #D1CFC5; --g150: #F0EEE6; --clay: #D97757; --olive: #788C5D; --rust: #B04A3F; --blue: #3B7DD8; --code-bg: #141413; --code-txt: #E8E6DE; --serif: "Noto Serif SC", "Microsoft YaHei", serif; --sans: "Noto Sans SC", "PingFang SC", system-ui, sans-serif; --mono: ui-monospace, "SF Mono", Menlo, monospace; --radius-sm: 4px; --radius-md: 8px; --radius-lg: 12px; }
+    html[data-theme="dark"] { --ivory: #141413; --paper: #1C1C1B; --slate: #FAF9F5; --g700: #C7C5BD; --g500: #87867F; --g300: #3D3D3A; --g150: #2A2A28; --clay: #E08868; --olive: #8FA670; --rust: #C95E50; --blue: #5A95E6; --code-bg: #0D0D0C; --code-txt: #E8E6DE; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font-family: var(--sans); font-size: 15px; line-height: 1.8; color: var(--slate); background: var(--ivory); -webkit-font-smoothing: antialiased; transition: background .25s, color .25s; }
+    .page-container {display: grid; grid-template-columns: 200px minmax(0, 1fr); max-width: 1100px; margin-left: max(24px, calc((100vw - 1100px) / 2 - 50px)); margin-right: auto; padding: 48px 24px 80px; gap: 40px; }
+    aside.toc-nav { position: sticky; top: 48px; align-self: start; max-height: calc(100vh - 96px); overflow-y: auto; font-size: 13px; background: var(--g150); padding: 16px; border-radius: var(--radius-md); }
+    .toc-title { font-family: var(--mono); font-size: 10px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--g500); margin-bottom: 12px; }
+    .toc-links a { display: block; padding: 5px 0 5px 12px; border-left: 2px solid var(--g300); color: var(--g700); text-decoration: none; transition: all 150ms ease; margin-bottom: 2px; }
+    .toc-links a:hover, .toc-links a.active { border-left-color: var(--clay); color: var(--slate); font-weight: 500; }
+    main#contentMain { min-width: 0; }
+    section { margin-bottom: 56px; scroll-margin-top: 48px; }
+    h1 { font-family: var(--serif); font-size: 32px; font-weight: 600; line-height: 1.3; margin-bottom: 8px; color: var(--slate); }
+    h2 { font-family: var(--serif); font-size: 22px; font-weight: 600; margin-top: 48px; margin-bottom: 16px; padding-bottom: 10px; border-bottom: 2px solid var(--g300); color: var(--slate); }
+    h3 { font-family: var(--serif); font-size: 18px; font-weight: 600; margin-top: 32px; margin-bottom: 12px; color: var(--slate); }
+    p { color: var(--g700); margin-bottom: 12px; text-align: justify; }
+    .dropcap::first-letter { float: left; font-family: var(--serif); font-size: 3.4em; line-height: .85; padding-right: 10px; padding-top: 4px; color: var(--clay); font-weight: 500; }
+    strong { color: var(--slate); font-weight: 600; }
+    a { color: var(--clay); text-decoration: none; border-bottom: 1px solid transparent; transition: border-color .2s; }
+    a:hover { border-bottom-color: var(--clay); }
+    ul, ol { padding-left: 24px; margin-bottom: 12px; color: var(--g700); }
+    li { margin-bottom: 4px; }
+    hr { border: none; height: 1px; background: linear-gradient(to right, transparent, var(--g300) 20%, var(--g300) 80%, transparent); margin: 48px 0; }
+    code { font-family: var(--mono); font-size: 0.88em; background: var(--g150); padding: 2px 6px; border-radius: var(--radius-sm); color: var(--clay); }
+    pre { background: var(--code-bg); color: var(--code-txt); padding: 16px 20px; border-radius: var(--radius-md); overflow-x: auto; font-family: var(--mono); font-size: 13px; line-height: 1.7; margin: 16px 0; border: 1px solid var(--g300); }
+    pre code { background: none; padding: 0; color: inherit; }
+    blockquote { border-left: 3px solid var(--clay); padding: 8px 16px; margin: 16px 0; color: var(--g700); background: var(--g150); border-radius: 0 var(--radius-md) var(--radius-md) 0; }
+    img { max-width: 100%; height: auto; border-radius: var(--radius-md); margin: 16px 0; }
+    table { width: 100%; border-collapse: collapse; margin: 16px 0; font-size: 14px; }
+    th, td { padding: 10px 14px; text-align: left; border-bottom: 1px solid var(--g300); }
+    th { background: var(--g150); font-weight: 600; font-size: 13px; color: var(--slate); }
+    td { color: var(--g700); font-variant-numeric: tabular-nums; }
+    tbody tr:hover { background: var(--g150); }
+    header#page-header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--g300); }
+    .hero-subtitle{max-width:720px;margin:12px 0 24px;font-size:28px;line-height:1.4;font-weight:600;color:var(--clay)}
+    .eyebrow { font-family: var(--mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--g500); margin-bottom: 12px; }
+    .summary-metrics { display: flex; align-items: baseline; justify-content: center; gap: 0; margin: 24px 0 16px; padding: 20px 0; }
+    .metric-item { display: flex; flex-direction: column; align-items: center; padding: 0 32px; }
+    .metric-item:not(:last-child) { border-right: 1px solid var(--g300); }
+    .metric-value { font-family: var(--mono); font-size: 36px; font-weight: 700; color: var(--clay); line-height: 1.1; }
+    .metric-label { font-size: 13px; color: var(--g500); margin-top: 6px; text-align: center; }
+    .prompt-box { margin: 24px 0; padding: 18px 22px; border-radius: var(--radius-md); background: var(--paper); border: 1.5px solid var(--g300); border-left: 4px solid var(--clay); }
+    .prompt-box .box-title { font-weight: 600; font-size: 15px; margin-bottom: 8px; color: var(--slate); }
+    .prompt-box.tip { border-left-color: var(--olive); }
+    .prompt-box.warn { border-left-color: var(--rust); }
+    .prompt-box p { margin-bottom: 8px; font-size: 14px; }
+    .prompt-box ul, .prompt-box ol { margin: 10px 0 0 16px; font-size: 14px; }
+    .reveal { opacity: 0; transform: translateY(20px); transition: opacity 600ms ease, transform 600ms ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    body > :not(#contentMain) { font-size: 20px; }
+    .theme-switcher { position: fixed; top: 20px; right: 20px; z-index: 100; display: flex; align-items: center; gap: 6px; padding: 8px 14px; background: var(--paper); border: 1.5px solid var(--g300); border-radius: 20px; color: var(--g700); font-family: var(--mono); font-size: 11px; font-weight: 600; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.04); transition: all .2s; }
+    .theme-switcher:hover { border-color: var(--clay); transform: translateY(-1px); }
+    .theme-switcher svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2; }
+    html[data-theme="dark"] .theme-switcher .sun-icon { display: block; }
+    html[data-theme="dark"] .theme-switcher .moon-icon { display: none; }
+    html:not([data-theme="dark"]) .theme-switcher .sun-icon { display: none; }
+    html:not([data-theme="dark"]) .theme-switcher .moon-icon { display: block; }
+    footer#page-footer { margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--g300); font-size: 13px; color: var(--g500); }
+    #summary-box{margin:0 0 32px;padding:20px 24px;background:var(--g150);border-left:4px solid var(--clay);border-radius:var(--radius-md)}
+    #summary-box ul{margin:0;padding-left:20px}
+    #summary-box li{margin:8px 0}
+    @media (max-width: 768px) { .page-container { grid-template-columns: 1fr; padding: 24px 16px 48px; gap: 24px; } aside.toc-nav { position: static; max-height: none; border-bottom: 1px solid var(--g300); padding-bottom: 12px; } .toc-links a { display: inline-block; margin-right: 12px; border-left: none; border-bottom: 2px solid transparent; padding: 4px; } .toc-links a:hover, .toc-links a.active { border-bottom-color: var(--clay); } h1 { font-size: 26px; } h2 { font-size: 19px; } .summary-metrics { flex-direction: column; align-items: center; gap: 12px; } .metric-item:not(:last-child) { border-right: none; border-bottom: 1px solid var(--g300); padding: 0 0 12px; } .metric-item { padding: 12px 0 0; } .metric-value { font-size: 28px; } }
+    @media (prefers-reduced-motion: reduce) {.reveal { opacity: 1; transform: none; transition: none; }.metric-value { transition: none; }* { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+    }
+    .reading-progress { position: fixed; top: 0; left: 0; width: 100%; height: 3px; z-index: 101; background: var(--g300); }
+    .reading-progress-bar { height: 100%; background: var(--clay); width: 0; transition: width 0.1s linear; }
+  </style>
+  <style id="component-styles"><!-- COMPONENT_STYLES --></style>
+  <!-- ═══ 组件渲染函数库 ═══ 模型在生成内容时调用 R.xxx(data) 生成组件 HTML -->
+  <script>
+  window.R = {
+    // ─── Block-Char Bars ───────────────────────────
+    // items: [{name, pct}], pct: 0-100
+    blockbars(items) {
+      if (!items?.length) return '';
+      return items.map(item => {
+        const pct = Math.round(item.pct);
+        const full = Math.floor(pct / 5);
+        const empty = 20 - full;
+        const blocks = '\u2588'.repeat(full) + '\u2591'.repeat(Math.max(empty, 0));
+        return `<div class="bar"><span class="nm">${item.name}</span><span class="bk">${blocks}</span><span class="pc">${pct}%</span></div>`;
+      }).join('');
+    },
+    // ─── Steps 步骤列表 ────────────────────────────
+    // items: [{title, description}]
+    steps(items) {
+      if (!items?.length) return '';
+      return `<div class="sl">` + items.map((item, i) =>
+        `<div class="si"><span class="sn">${i + 1}</span><div class="st"><h4>${item.title}</h4><p>${item.description}</p></div></div>`
+      ).join('') + `</div>`;
+    },
+    // ─── Drill-Down 展开列表 ───────────────────────
+    // items: [{amount, desc, meta?, body?}]
+    drilldown(items) {
+      if (!items?.length) return '';
+      return `<div class="dr">` + items.map(item =>
+        `<details><summary><span class="amt">${item.amount}</span><span class="desc">${item.desc}</span>${item.meta ? `<span class="meta">${item.meta}</span>` : ''}</summary>${item.body ? `<div class="body">${item.body}</div>` : ''}</details>`
+      ).join('') + `</div>`;
+    },
+    // ─── Filetree 文件树 ───────────────────────────
+    // tree: {name, type:'folder'|'file', children?:[], comment?:string}
+    filetree(tree) {
+      const render = (node, depth) => {
+        if (node.type === 'file') return `<span class="tfi">${node.name}</span>`;
+        const children = node.children?.map(c => render(c, depth + 1)).join('') || '';
+        return `<span class="tfo">${node.name}</span>` + children;
+      };
+      const content = render(tree, 0);
+      const comment = tree.comment ? `<span class="cm">${tree.comment}</span>` : '';
+      return `<div class="ft">${content}${comment}</div>`;
+    },
+    // ─── Takeaways 洞察 ────────────────────────────
+    // items: [{type:'good'|'bad'|'info', prefix, text}]
+    takeaways(items) {
+      if (!items?.length) return '';
+      return items.map(item =>
+        `<div class="tk ${item.type || 'info'}"><span class="fg">${item.prefix}</span><span class="tx">${item.text}</span></div>`
+      ).join('');
+    },
+    // ─── Signal 信号标签 ──────────────────────────
+    // data: {pos:[{title,items}], neg:[{title,items}]}, items: string[]
+    signal(data) {
+      const pos = data.pos ? '<div>' + data.pos.map(g =>
+        `<span class="tp">${g.title}</span><ul class="sp">` + g.items.map(i => `<li>${i}</li>`).join('') + `</ul>`
+      ).join('') + '</div>' : '';
+      const neg = data.neg ? '<div>' + data.neg.map(b =>
+        `<span class="tn">${b.title}</span><ul class="sn2">` + b.items.map(i => `<li>${i}</li>`).join('') + `</ul>`
+      ).join('') + '</div>' : '';
+      return `<div class="sg">${pos}${neg}</div>`;
+    },
+    // ─── Inline Bar 行内进度条 ────────────────────
+    // color: 'c'(clay) | 'b'(blue)
+    inlinebar(value, max = 100, color = 'c') {
+      const pct = Math.min(value / max * 100, 100);
+      return `<span class="ib ${color}" style="width:${pct}%"></span>`;
+    },
+    // ─── Layers 知识层卡片 ─────────────────────────
+    // items: [{tier:'ea'|'am'|'fu', label, title, desc}]
+    layers(items) {
+      if (!items?.length) return '';
+      return `<div class="kl">` + items.map(item =>
+        `<div class="lc ${item.tier}"><span class="lt">${item.label}</span><h4>${item.title}</h4><p>${item.desc}</p></div>`
+      ).join('') + `</div>`;
+    },
+    // ─── Compress 压缩可视化 ───────────────────────
+    // items: [{label, level:'hi'|'me'|'lo', pct, annotation?}]
+    compress(items) {
+      if (!items?.length) return '';
+      return `<div class="cv">` + items.map(item =>
+        `<div class="cr"><span class="cvl">${item.label}</span><div class="ct2"><div class="cf ${item.level}" style="width:${item.pct}%">${item.pct}%</div></div><span class="crs">${item.annotation || ''}</span></div>`
+      ).join('') + `</div>`;
+    },
+    // ─── Ability 能力矩阵 ───────────────────────────
+    // items: [{icon, title, desc}]
+    ability(items) {
+      if (!items?.length) return '';
+      return `<div class="ag">` + items.map(item =>
+        `<div class="ac"><div class="ci">${item.icon}</div><div class="ct3">${item.title}</div><div class="cd">${item.desc}</div></div>`
+      ).join('') + `</div>`;
+    },
+    // ─── Codeblock 暗色代码块 ─────────────────────
+    // data: {code, lang?}
+    codeblock(data) {
+      const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+      const lang = data.lang ? `<span class="cl">${data.lang}</span>` : '';
+      return `<pre class="cb">${lang}<code>${esc(data.code)}</code></pre>`;
+    }
+  };
+  </script>
+</head>
+<body>
+  <div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar"></div></div>
+  <button class="theme-switcher" id="themeBtn" aria-label="切换主题">
+    <svg class="sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+    <svg class="moon-icon" viewBox="0 0 24 24"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path></svg>
+  </button>
+  <div class="page-container">
+    <aside class="toc-nav">
+      <div class="toc-title">目录</div>
+      <nav class="toc-links" id="tocLinks"><!-- TOC injected by Skill --></nav>
+    </aside>
+    <main id="contentMain">
+      <header id="page-header">
+        <div class="eyebrow"><!-- EYEBROW --></div>
+        <h1><!-- TITLE --></h1>
+         <div class="hero-subtitle">
+            <!-- SUBTITLE -->
+         </div>
+        <p class="dropcap"><!-- INTRO --></p>
+        <div class="summary-metrics"><!-- METRICS --></div>
+      </header>
+
+      <div id="chapter-container">
+        <section id="ch-1" class="chapter reveal">
+          <h2><!-- CHAPTER TITLE --></h2>
+          <!-- CHAPTER CONTENT -->
+        </section>
+      </div>
+
+      <footer id="page-footer">
+        <div id="summary-box">
+          <!-- SUMMARY -->
+        </div>
+        <!-- CONCLUSION / REFERENCES -->
+      </footer>
+    </main>
+  </div>
+  <script id="page-data" type="application/json">{}</script>
+  <script>
+    function getMermaidTheme() { return document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'base'; }
+    function getMermaidThemeVariables() {
+      const cs = getComputedStyle(document.documentElement);
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      const paper = cs.getPropertyValue('--paper').trim() || (isDark ? '#1C1C1B' : '#ffffff');
+      const ivory = cs.getPropertyValue('--ivory').trim() || (isDark ? '#141413' : '#FAF9F5');
+      const slate = cs.getPropertyValue('--slate').trim() || (isDark ? '#FAF9F5' : '#141413');
+      const g300 = cs.getPropertyValue('--g300').trim() || (isDark ? '#3D3D3A' : '#D1CFC5');
+      const g150 = cs.getPropertyValue('--g150').trim() || (isDark ? '#2A2A28' : '#F0EEE6');
+      const g700 = cs.getPropertyValue('--g700').trim() || (isDark ? '#C7C5BD' : '#3D3D3A');
+      const g500 = cs.getPropertyValue('--g500').trim() || '#87867F';
+      const clay = cs.getPropertyValue('--clay').trim() || (isDark ? '#E08868' : '#D97757');
+      return {
+        darkMode: isDark,
+        background: ivory,
+        fontFamily: 'Noto Sans SC, PingFang SC, "Microsoft YaHei", system-ui, sans-serif',
+        fontSize: '20px',
+        lineWidth: 1.5,
+        mainBkg: paper,
+        primaryColor: paper,
+        primaryTextColor: slate,
+        primaryBorderColor: g300,
+        secondaryColor: paper,
+        secondaryTextColor: g700,
+        secondaryBorderColor: g300,
+        tertiaryColor: g150,
+        tertiaryTextColor: g700,
+        tertiaryBorderColor: g300,
+        clusterBkg: g150,
+        clusterBorder: g300,
+        lineColor: g500,
+        arrowheadColor: g500,
+        titleColor: clay,
+        edgeLabelBackground: paper,
+        noteBkgColor: isDark ? '#4a3f2a' : '#fff5ad',
+        noteTextColor: slate
+      };
+    }
+    function getMermaidFlowchartConfig() {
+      return {
+        nodeSpacing: 40,
+        rankSpacing: 40,
+        padding: 24,
+        diagramPadding: 16,
+        htmlLabels: true,
+        curve: 'basis',
+        useMaxWidth: false,
+        subGraphTitleMargin: { top: 0, bottom: 0 },
+        subGraphPadding: 16
+      };
+    }
+    async function toggleTheme() {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? '' : 'dark');
+      localStorage.setItem('theme', isDark ? 'light' : 'dark');
+      if (typeof rebuildAllCharts === 'function') rebuildAllCharts();
+      if (typeof rerenderMermaid === 'function') await rerenderMermaid();
+    }
+    const savedTheme = localStorage.getItem('theme') || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light');
+    if (savedTheme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    document.getElementById('themeBtn').addEventListener('click', toggleTheme);
+    document.addEventListener('DOMContentLoaded', function () {
+      const links = document.querySelectorAll('.toc-links a');
+      const sections = document.querySelectorAll('section[id]');
+      if (!links.length || !sections.length) return;
+      const observer = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const id = entry.target.id;
+            links.forEach(link => link.classList.toggle('active', link.getAttribute('href') === '#' + id));
+          }
+        });
+      }, { threshold: 0.15, rootMargin: '-10% 0px -70% 0px' });
+      sections.forEach(sec => observer.observe(sec));
+      const revealObserver = new IntersectionObserver(entries => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            revealObserver.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      document.querySelectorAll('.reveal').forEach(el => revealObserver.observe(el));
+      const header = document.querySelector('#page-header');
+      if (header) {
+        let animated = false;
+        const metricsObserver = new IntersectionObserver(entries => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting && !animated) {
+              animated = true;
+              document.querySelectorAll('.metric-value').forEach(el => {
+                const target = parseFloat(el.dataset.target);
+                const suffix = el.dataset.suffix || '';
+                const duration = 1500;
+                const startTime = performance.now();
+                const isDecimal = target % 1 !== 0;
+                function update(currentTime) {
+                  const elapsed = currentTime - startTime;
+                  const progress = Math.min(elapsed / duration, 1);
+                  const eased = 1 - Math.pow(1 - progress, 3);
+                  const current = target * eased;
+                  el.textContent = (isDecimal ? current.toFixed(1) : Math.round(current)) + suffix;
+                  if (progress < 1) requestAnimationFrame(update);
+                }
+                requestAnimationFrame(update);
+              });
+              metricsObserver.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.3 });
+        metricsObserver.observe(header);
+      }
+      document.querySelectorAll('.mermaid').forEach(el => { el.dataset.originalCode = el.textContent; });
+      if (typeof mermaid !== 'undefined') {
+        mermaid.initialize({ startOnLoad: true, theme: getMermaidTheme(), themeVariables: getMermaidThemeVariables(), flowchart: getMermaidFlowchartConfig(), securityLevel: 'loose' });
+      }
+       window.addEventListener('scroll', () => {
+        const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+        const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const progress = scrollHeight > 0 ? (scrollTop / scrollHeight) * 100 : 0;
+        document.querySelector('.reading-progress-bar').style.width = progress + '%';
+      });
+    });
+    function rerenderMermaid() {
+      if (typeof mermaid === 'undefined') return Promise.resolve();
+      mermaid.initialize({ startOnLoad: false, theme: getMermaidTheme(), themeVariables: getMermaidThemeVariables(), flowchart: getMermaidFlowchartConfig(), securityLevel: 'loose' });
+      document.querySelectorAll('.mermaid[data-processed]').forEach(el => {
+        if (el.dataset.originalCode) {
+          el.innerHTML = el.dataset.originalCode;
+          el.removeAttribute('data-processed');
+        }
+      });
+      const fresh = document.querySelectorAll('.mermaid:not([data-processed])');
+      return fresh.length ? mermaid.run() : Promise.resolve();
+    }
+    const chartInstances = {};
+    function themeColors() {
+      const cs = getComputedStyle(document.documentElement);
+      return { clay: cs.getPropertyValue('--clay').trim(), blue: cs.getPropertyValue('--blue').trim(), olive: cs.getPropertyValue('--olive').trim(), rust: cs.getPropertyValue('--rust').trim(), slate: cs.getPropertyValue('--slate').trim(), g700: cs.getPropertyValue('--g700').trim(), g500: cs.getPropertyValue('--g500').trim(), g300: cs.getPropertyValue('--g300').trim(), g150: cs.getPropertyValue('--g150').trim() };
+    }
+    function buildChart(key, domId, buildOption, lazy) {
+      const dom = document.getElementById(domId);
+      if (!dom) return;
+      if (chartInstances[key]) chartInstances[key].dispose();
+      function init() {
+        const chart = echarts.init(dom);
+        chartInstances[key] = chart;
+        chart.setOption(buildOption(themeColors()));
+      }
+      if (lazy) {
+        const observer = new IntersectionObserver(entries => {
+          if (entries[0].isIntersecting) { init(); observer.unobserve(dom); }
+        }, { threshold: 0.2 });
+        observer.observe(dom);
+      } else { init(); }
+    }
+    function rebuildAllCharts() {
+      Object.keys(chartInstances).forEach(key => {
+        if (chartInstances[key]) { chartInstances[key].dispose(); delete chartInstances[key]; }
+      });
+    }
+    window.addEventListener('resize', () => {
+      Object.values(chartInstances).forEach(chart => {
+        if (chart && !chart.isDisposed()) chart.resize();
+      });
+    });
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.min.js"></script>
+  <!-- 如需 ECharts，取消下行注释 -->
+  <!-- <script src="https://cdn.jsdelivr.net/npm/echarts@5.6.0/dist/echarts.min.js"></script> -->
+  <script id="component-init">
+  document.addEventListener('DOMContentLoaded', function() {
+    <!-- COMPONENT_CALLS -->
+  });
+  </script>
+</body>
+</html>
