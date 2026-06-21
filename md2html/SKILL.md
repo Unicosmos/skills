@@ -45,7 +45,7 @@ description: 将 Markdown 文件转换为高品质可视化 HTML 页面，从组
 2. **注入 CSS** — 收集已选组件的 `css`，合并填入 `<!-- COMPONENT_STYLES -->`。校验：每个组件的 CSS 首个 class（`.tk`、`.sl` 等）必须出现在 `<style id="component-styles">` 中
 3. **填头部** — 替换 `<!-- EYEBROW -->`、`<!-- TITLE -->`、`<!-- SUBTITLE -->`、`<!-- INTRO -->`、`<!-- METRICS -->`
 4. **写章节** — 每章 `<section id="ch-N" class="chapter reveal">`，组件位置放 `<div id="comp-xxx"></div>` 占位，mermaid 直接写 HTML 结构。保留 TOC 占位 `<!-- TOC injected by Skill -->`
-5. **填页脚 & TOC** — 替换 `<!-- CONCLUSION / REFERENCES -->`。`<hr>` 后写结论段落，末尾加 `<p style="margin-top:16px;font-size:11px;color:var(--g500)">生成于 YYYY-MM-DD HH:mm</p>`。生成 TOC `<a href="#ch-N">` 链接填入 `<!-- TOC injected by Skill -->`
+5. **填页脚 & TOC** — 替换 `<!-- CONCLUSION / REFERENCES -->`。`<hr>` 后写结论段落，末尾加 `<p style="margin-top:16px;font-size:11px;color:var(--g500)">生成于 YYYY-MM-DD HH:mm</p>`。`<!-- TOC injected by Skill -->` 替换为静态 `<a href="#ch-N">` 列表
 6. **依赖脚本** — 选中 radar/donut/hbar/vbar → 取消 echarts CDN 注释；含 mermaid → 保留 mermaid CDN
 7. **注入组件调用** — 替换 `<!-- COMPONENT_CALLS -->` 整行（含注释标记）为 `R.xxx()` 调用
 
