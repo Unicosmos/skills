@@ -1,0 +1,8 @@
+# 运行时产物
+__pycache__/
+*.pyc
+*.pkl
+
+# 环境配置（含密钥，勿提交）
+.env
+config.py
